@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Devify — AI-powered GitHub profile mentor. Transform your GitHub into a portfolio that speaks for you.">
+  <meta property="og:title" content="Devify — Your GitHub Mentor">
+  <meta property="og:description" content="AI analysis, personalized feedback, and tools to help developers grow professionally.">
+  <title>Devify — Your GitHub Mentor</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Favicon inline SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2300d4ff'/><text y='23' x='5' font-size='20' font-weight='900' font-family='sans-serif' fill='%230a0f1e'>D</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <!-- Logo -->
+    <a href="#" class="nav-logo" onclick="navigateTo('home')" aria-label="Devify Home">
+      <div class="logo-mark" aria-hidden="true">D</div>
+      Devify
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="nav-links" role="list">
+      <li><a class="nav-link active" data-section="home" href="#">Home</a></li>
+      <li><a class="nav-link" data-section="analysis" href="#">GitHub Analysis</a></li>
+      <li><a class="nav-link" data-section="chat" href="#">AI Mentor</a></li>
+      <li><a class="nav-link" data-section="tools" href="#">Tools</a></li>
+      <li><a class="nav-link" data-section="guides" href="#">Guides</a></li>
+      <li><a class="nav-link" data-section="about" href="#">About</a></li>
+    </ul>
+
+    <!-- CTA -->
+    <div class="nav-cta">
+      <button class="btn btn-primary btn-sm" onclick="navigateTo('analysis')">
+        Analyze GitHub ↗
+      </button>
+    </div>
+
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <a class="nav-link" data-section="home" href="#">Home</a>
+  <a class="nav-link" data-section="analysis" href="#">GitHub Analysis</a>
+  <a class="nav-link" data-section="chat" href="#">AI Mentor</a>
+  <a class="nav-link" data-section="tools" href="#">Tools</a>
+  <a class="nav-link" data-section="guides" href="#">Guides</a>
+  <a class="nav-link" data-section="about" href="#">About</a>
+  <button class="btn btn-primary" onclick="navigateTo('analysis');document.getElementById('mobileMenu').classList.remove('open');document.getElementById('hamburger').classList.remove('open');document.body.style.overflow='';">
+    Analyze GitHub ↗
+  </button>
+</div>
+
+<!-- ═══════════════════ MAIN CONTENT ═══════════════════════════════ -->
+<main>
+
+  <!-- ─── HOME ─────────────────────────────────────────────── -->
+  <section id="home" class="page-section" style="display:block;">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-bg">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="bg-orb orb-cyan" style="top:-15%;left:-5%;" aria-hidden="true"></div>
+        <div class="bg-orb orb-blue" style="bottom:5%;right:-8%;" aria-hidden="true"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span aria-hidden="true"></span>
+            AI-POWERED GITHUB MENTORSHIP
+          </div>
+
+          <h1 class="hero-title">
+            Transform your GitHub into a<br>
+            <span class="gradient-text">portfolio that speaks for you.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Devify analyzes your GitHub profile with AI, gives you honest feedback,
+            and guides you step by step toward landing the opportunities you deserve.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="navigateTo('analysis')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              Analyze My GitHub
+            </button>
+            <button class="btn btn-ghost btn-lg" onclick="navigateTo('chat')">
+              Talk to AI Mentor →
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-num">500+</div>
+              <div class="hero-stat-label">Profiles Improved</div>
+            </div>
+            <div class="hero-stat-divider" aria-hidden="true"></div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">12+</div>
+              <div class="hero-stat-label">AI Insights / Profile</div>
+            </div>
+            <div class="hero-stat-divider" aria-hidden="true"></div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">100%</div>
+              <div class="hero-stat-label">Free to Use</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="section" style="padding-top:0;">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2rem;">
+          
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('analysis')">
+            <div style="font-size:2rem;margin-bottom:1rem;" aria-hidden="true">🔍</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;">Deep GitHub Analysis</h3>
+            <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">AI reads your repos, bio, README quality, activity patterns, and more. Honest score and actionable feedback.</p>
+          </div>
+
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('chat')">
+            <div style="font-size:2rem;margin-bottom:1rem;" aria-hidden="true">💬</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;">AI Career Mentor</h3>
+            <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Ask anything. Get advice tailored to your goals, stack, and career stage — like a senior mentor in your corner.</p>
+          </div>
+
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('tools')">
+            <div style="font-size:2rem;margin-bottom:1rem;" aria-hidden="true">🛠️</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;">Profile Tools</h3>
+            <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Generate professional READMEs, badges, GitHub snake setup, and bio templates — in seconds.</p>
+          </div>
+
+          <div class="card" style="cursor:pointer;" onclick="navigateTo('guides')">
+            <div style="font-size:2rem;margin-bottom:1rem;" aria-hidden="true">📚</div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;">Recruiter Insights</h3>
+            <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Real tips on what hiring teams look for, common mistakes, and how to stand out in a competitive market.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="section">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:3rem;">
+          <p class="section-label" style="justify-content:center;">HOW IT WORKS</p>
+          <h2 class="section-title">Three steps to a stronger profile</h2>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;position:relative;">
+          <!-- Connector line (desktop only) -->
+          <div aria-hidden="true" style="position:absolute;top:2rem;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.3),rgba(0,212,255,0.3),transparent);pointer-events:none;"></div>
+          
+          <div style="text-align:center;position:relative;z-index:1;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--cyan);margin:0 auto 1rem;">1</div>
+            <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Enter your username</h4>
+            <p style="color:var(--gray-300);font-size:0.875rem;">Just your GitHub username. No login, no permissions, no data stored.</p>
+          </div>
+
+          <div style="text-align:center;position:relative;z-index:1;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--cyan);margin:0 auto 1rem;">2</div>
+            <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">AI analyzes everything</h4>
+            <p style="color:var(--gray-300);font-size:0.875rem;">Repos, bio, languages, activity, READMEs — comprehensive and honest feedback.</p>
+          </div>
+
+          <div style="text-align:center;position:relative;z-index:1;">
+            <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--cyan);margin:0 auto 1rem;">3</div>
+            <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Take action</h4>
+            <p style="color:var(--gray-300);font-size:0.875rem;">Use the tools, follow the recommendations, chat with the mentor — level up.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ─── GITHUB ANALYSIS ───────────────────────────────────── -->
+  <section id="analysis" class="page-section" style="display:none;min-height:100vh;padding-top:calc(var(--nav-height) + 2rem);">
+    <div class="container">
+      <p class="section-label">GITHUB ANALYSIS</p>
+      <h2 class="section-title">Analyze your <span>GitHub profile</span></h2>
+      <p class="section-desc" style="margin-bottom:2.5rem;">Enter any GitHub username to get an AI-powered score, honest feedback, and specific recommendations.</p>
+
+      <form id="analysisForm" class="analysis-input-wrap" role="search" aria-label="GitHub username analysis">
+        <div class="input-row">
+          <div class="input-prefix-wrap">
+            <span class="input-prefix-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </span>
+            <input
+              type="text"
+              id="githubInput"
+              class="github-input"
+              placeholder="username"
+              pattern="[a-zA-Z0-9\-]+"
+              maxlength="39"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="GitHub username"
+            >
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Analyze
+          </button>
+        </div>
+        <p style="margin-top:0.75rem;font-size:0.78rem;color:var(--gray-500);">
+          Uses the public GitHub API. No authentication required.
+        </p>
+      </form>
+
+      <div id="analysisResult" style="display:none;margin-top:1rem;"></div>
+    </div>
+  </section>
+
+  <!-- ─── AI CHAT ───────────────────────────────────────────── -->
+  <section id="chat" class="page-section" style="display:none;min-height:100vh;padding-top:calc(var(--nav-height) + 2rem);">
+    <div class="container">
+      <p class="section-label">AI CONVERSATIONAL MENTOR</p>
+      <h2 class="section-title">Talk to your <span>career mentor</span></h2>
+      <p class="section-desc" style="margin-bottom:2rem;">Ask anything about GitHub, career growth, job hunting, or developer skills. Get real, direct answers.</p>
+
+      <div class="chat-container" role="log" aria-live="polite" aria-label="Chat with AI Mentor">
+        <!-- Header -->
+        <div class="chat-header">
+          <div class="chat-avatar" aria-hidden="true">🤖</div>
+          <div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:0.9rem;">Devify Mentor</div>
+            <div style="font-size:0.75rem;color:var(--gray-400);">AI Career Advisor · Powered by Pollinations AI</div>
+          </div>
+          <div class="chat-status" title="Online" aria-label="Online"></div>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chatMessages" aria-label="Chat messages"></div>
+
+        <!-- Quick replies -->
+        <div class="quick-replies" id="quickReplies" style="display:none;" role="group" aria-label="Quick reply options">
+          <button class="quick-reply">Get my first dev job</button>
+          <button class="quick-reply">Switch tech stack</button>
+          <button class="quick-reply">Remote opportunities</button>
+          <button class="quick-reply">Build open source presence</button>
+        </div>
+
+        <!-- Input footer -->
+        <div class="chat-footer">
+          <textarea
+            id="chatInput"
+            class="chat-input"
+            placeholder="Ask me anything about your career..."
+            rows="1"
+            aria-label="Type your message"
+          ></textarea>
+          <button id="chatSend" class="chat-send" aria-label="Send message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:0.78rem;color:var(--gray-500);margin-top:1rem;">
+        AI responses are for guidance only. Always validate career decisions with multiple sources.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── TOOLS ─────────────────────────────────────────────── -->
+  <section id="tools" class="page-section" style="display:none;min-height:100vh;padding-top:calc(var(--nav-height) + 2rem);">
+    <div class="container">
+      <p class="section-label">PROFILE TOOLS</p>
+      <h2 class="section-title">Build a profile that <span>stands out</span></h2>
+      <p class="section-desc" style="margin-bottom:3rem;">Practical tools to upgrade your GitHub presence — fast.</p>
+
+      <!-- README Generator -->
+      <div class="card" style="margin-bottom:2rem;" id="readmeTool">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;">
+          <div class="tool-icon" aria-hidden="true">📝</div>
+          <div>
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.15rem;">README Generator</h3>
+            <p style="color:var(--gray-400);font-size:0.85rem;">AI-crafted profile README with stats, badges, and typing effect</p>
+          </div>
+        </div>
+
+        <form id="readmeForm" aria-label="README Generator form">
+          <div class="readme-form">
+            <div class="form-group">
+              <label class="form-label" for="rdm-name">Full Name</label>
+              <input class="form-input" id="rdm-name" name="name" type="text" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rdm-username">GitHub Username</label>
+              <input class="form-input" id="rdm-username" name="username" type="text" placeholder="johndoe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rdm-title">Professional Title</label>
+              <input class="form-input" id="rdm-title" name="title" type="text" placeholder="Full Stack Developer">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rdm-location">Location</label>
+              <input class="form-input" id="rdm-location" name="location" type="text" placeholder="São Paulo, Brazil">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="rdm-bio">Short Bio</label>
+              <textarea class="form-textarea" id="rdm-bio" name="bio" placeholder="Passionate developer building products that matter..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rdm-stack">Main Tech Stack</label>
+              <input class="form-input" id="rdm-stack" name="stack" type="text" placeholder="React, Node.js, Python, PostgreSQL">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rdm-currently">Currently Working On</label>
+              <input class="form-input" id="rdm-currently" name="currently" type="text" placeholder="My SaaS side project">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rdm-linkedin">LinkedIn URL (optional)</label>
+              <input class="form-input" id="rdm-linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rdm-portfolio">Portfolio / Site (optional)</label>
+              <input class="form-input" id="rdm-portfolio" name="portfolio" type="url" placeholder="https://yoursite.com">
+            </div>
+          </div>
+          <div style="margin-top:1.25rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">
+              ✨ Generate README
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyReadme" style="display:none;">
+              📋 Copy Markdown
+            </button>
+          </div>
+        </form>
+
+        <!-- README output -->
+        <div id="readmeOutput" style="margin-top:1.5rem;display:none;">
+          <div class="typewriter-wrap">
+            <div class="typewriter-header" aria-hidden="true">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--gray-500);margin-left:0.5rem;">README.md</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Tools Grid -->
+      <div class="tools-grid">
+        <!-- GitHub Snake -->
+        <div class="tool-card">
+          <div class="tool-icon" aria-hidden="true">🐍</div>
+          <h3 class="tool-title">GitHub Snake</h3>
+          <p class="tool-desc">Set up the famous commit snake animation on your profile. Step-by-step guide.</p>
+          <details style="font-size:0.85rem;color:var(--gray-300);">
+            <summary style="cursor:pointer;color:var(--cyan);margin-bottom:0.75rem;font-weight:600;">View Setup Guide</summary>
+            <div style="line-height:1.8;margin-top:0.5rem;">
+              <p><strong>1.</strong> Create repo named exactly: <code style="font-family:var(--font-mono);background:rgba(0,212,255,0.1);padding:2px 6px;border-radius:3px;">YOUR_USERNAME</code></p>
+              <p style="margin-top:0.5rem;"><strong>2.</strong> Create file: <code style="font-family:var(--font-mono);background:rgba(0,212,255,0.1);padding:2px 6px;border-radius:3px;">.github/workflows/snake.yml</code></p>
+              <p style="margin-top:0.5rem;"><strong>3.</strong> Add this workflow:</p>
+              <pre style="background:rgba(0,0,0,0.3);border-radius:8px;padding:0.75rem;margin-top:0.5rem;font-size:0.75rem;overflow-x:auto;white-space:pre;"><code>on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+      - uses: crazy-max/ghaction-github-pages@v3
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}</code></pre>
+              <p style="margin-top:0.75rem;"><strong>4.</strong> Add to your README.md:</p>
+              <code style="display:block;background:rgba(0,0,0,0.3);border-radius:8px;padding:0.5rem;margin-top:0.5rem;font-size:0.75rem;">![snake](https://raw.githubusercontent.com/USERNAME/USERNAME/output/github-snake-dark.svg)</code>
+            </div>
+          </details>
+        </div>
+
+        <!-- Shields Badges -->
+        <div class="tool-card">
+          <div class="tool-icon" aria-hidden="true">🏷️</div>
+          <h3 class="tool-title">Profile Badges</h3>
+          <p class="tool-desc">Ready-to-paste badge snippets for common tech stacks using shields.io.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem;">
+            <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React badge" loading="lazy">
+            <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript badge" loading="lazy">
+            <img src="https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js badge" loading="lazy">
+            <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python badge" loading="lazy">
+          </div>
+          <p style="font-size:0.78rem;color:var(--gray-500);margin-top:0.75rem;">
+            More at <a href="https://shields.io" target="_blank" rel="noopener" style="color:var(--cyan);">shields.io</a> and 
+            <a href="https://github.com/Ileriayo/markdown-badges" target="_blank" rel="noopener" style="color:var(--cyan);">markdown-badges</a>
+          </p>
+        </div>
+
+        <!-- GitHub Stats -->
+        <div class="tool-card">
+          <div class="tool-icon" aria-hidden="true">📊</div>
+          <h3 class="tool-title">GitHub Stats Cards</h3>
+          <p class="tool-desc">Beautiful stats widgets to embed in your README. Just replace USERNAME.</p>
+          <div style="font-family:var(--font-mono);font-size:0.72rem;background:rgba(0,0,0,0.3);border-radius:8px;padding:0.75rem;margin-top:0.5rem;line-height:1.8;overflow-x:auto;">
+            <div style="color:var(--gray-400);"># Stats Card</div>
+            <div>![stats](https://github-readme-stats.vercel.app/api?username=USERNAME&theme=tokyonight&hide_border=true&show_icons=true)</div>
+            <br>
+            <div style="color:var(--gray-400);"># Top Languages</div>
+            <div>![langs](https://github-readme-stats.vercel.app/api/top-langs/?username=USERNAME&theme=tokyonight&hide_border=true&layout=compact)</div>
+            <br>
+            <div style="color:var(--gray-400);"># Streak</div>
+            <div>![streak](https://streak-stats.demolab.com?user=USERNAME&theme=tokyonight&hide_border=true)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GUIDES ────────────────────────────────────────────── -->
+  <section id="guides" class="page-section" style="display:none;min-height:100vh;padding-top:calc(var(--nav-height) + 2rem);">
+    <div class="container">
+      <p class="section-label">GUIDES & RESOURCES</p>
+      <h2 class="section-title">What <span>actually matters</span> to recruiters</h2>
+      <p class="section-desc" style="margin-bottom:3rem;">Skip the fluff. Here's what tech hiring teams look at — and what you can do about it today.</p>
+
+      <div class="guides-grid">
+        
+        <div class="guide-card">
+          <span class="guide-tag action">Take Action</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Write a bio. Seriously.</h4>
+          <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Over 60% of GitHub profiles have no bio. A single sentence like "Full-stack dev focused on React and Node.js — open to remote" immediately sets you apart and helps recruiters search for you.</p>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-tag warning">Common Mistake</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Don't dump tutorials in your repos</h4>
+          <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Repos named "curso-python" or "javascript-basics" signal you're learning, not building. Keep learning repos private and showcase only original projects — even simple ones you made for a reason.</p>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-tag tip">Pro Tip</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Pin your 6 best repos</h4>
+          <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Pinned repos are the first thing visitors see. Choose projects that show range — ideally including one with good documentation, a deployed demo, and meaningful commits over time.</p>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-tag tip">Pro Tip</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Every repo needs a README</h4>
+          <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">A good README shows: what the project does, how to run it, tech stack, and screenshots if possible. A repo with no README is invisible — even if the code is great.</p>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-tag info">Recruiter Insight</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Activity > quantity of repos</h4>
+          <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Recruiters notice contribution graphs. Consistent activity — even small commits — signals someone who codes habitually. Spiking once a year on a bootcamp project tells a different story.</p>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-tag info">Recruiter Insight</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Link your portfolio everywhere</h4>
+          <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Add your website, LinkedIn, and portfolio link to your GitHub profile. Then add your GitHub to your LinkedIn and resume. Cross-linking builds credibility and makes it easy for recruiters to verify your work.</p>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-tag action">Take Action</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Open source contributions help</h4>
+          <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Contributing to real projects — even small bug fixes or docs — shows you can read unfamiliar code and work in a team. Look for issues tagged "good first issue" in projects you actually use.</p>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-tag warning">Common Mistake</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Commits shouldn't all be "initial commit"</h4>
+          <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Commit messages tell the story of your project. "fix login bug", "add dark mode", "refactor auth middleware" shows you know how to communicate clearly in a team — a skill as valuable as the code itself.</p>
+        </div>
+
+        <div class="guide-card">
+          <span class="guide-tag tip">Pro Tip</span>
+          <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:0.5rem;">Ship something with a live URL</h4>
+          <p style="color:var(--gray-300);font-size:0.875rem;line-height:1.6;">Projects with a live demo (Vercel, Railway, Netlify, etc.) are 3× more likely to be explored by recruiters. Even a simple CRUD app with a real URL shows you can take code to production.</p>
+        </div>
+
+      </div>
+
+      <div style="text-align:center;margin-top:3rem;">
+        <p style="color:var(--gray-400);margin-bottom:1.25rem;">Want personalized advice for your specific profile?</p>
+        <button class="btn btn-primary" onclick="navigateTo('analysis')">
+          🔍 Analyze My Profile
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ──────────────────────────────────────────────── -->
+  <section id="about" class="page-section" style="display:none;min-height:100vh;padding-top:calc(var(--nav-height) + 2rem);">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="section-label">ABOUT DEVIFY</p>
+          <h2 class="section-title">Your <span>mentor</span>,<br>not just a tool</h2>
+          <p style="color:var(--gray-300);line-height:1.8;margin-bottom:1.5rem;">
+            Devify started with a simple observation: most developers have GitHub profiles that don't reflect how good they actually are. 
+            The code is there, but nobody told them how to present it.
+          </p>
+          <p style="color:var(--gray-300);line-height:1.8;margin-bottom:1.5rem;">
+            Generic job boards and AI resume tools miss the point. What developers need is specific, honest feedback — 
+            the kind a senior engineer or tech recruiter would give in a 1-on-1 conversation.
+          </p>
+          <p style="color:var(--gray-300);line-height:1.8;margin-bottom:2rem;">
+            That's what Devify is. A mentor that reads your actual work, tells you what's good, what's missing, and gives you a clear path forward.
+          </p>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;">
+            <div style="padding:1rem;border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-md);">
+              <div style="font-size:1.5rem;font-family:var(--font-display);font-weight:800;color:var(--cyan);">100%</div>
+              <div style="font-size:0.8rem;color:var(--gray-400);">Free to use</div>
+            </div>
+            <div style="padding:1rem;border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-md);">
+              <div style="font-size:1.5rem;font-family:var(--font-display);font-weight:800;color:var(--cyan);">0</div>
+              <div style="font-size:0.8rem;color:var(--gray-400);">Data stored</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="navigateTo('analysis')">
+              Start for free
+            </button>
+            <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-ghost">
+              View on GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="about-visual" aria-hidden="true">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <div style="width:260px;height:260px;border:1px solid rgba(0,212,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;">
+              <div style="width:200px;height:200px;border:1px solid rgba(0,212,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                <div style="width:120px;height:120px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                  <div class="logo-mark" style="width:56px;height:56px;font-size:1.6rem;border-radius:14px;">D</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating cards -->
+          <div class="about-card-float">
+            <div style="font-size:0.7rem;color:var(--cyan);font-family:var(--font-mono);margin-bottom:0.25rem;">Score</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:1.2rem;">87/100</div>
+          </div>
+          <div class="about-card-float">
+            <div style="font-size:0.7rem;color:var(--cyan);font-family:var(--font-mono);margin-bottom:0.25rem;">Top Language</div>
+            <div style="font-family:var(--font-display);font-weight:700;">TypeScript</div>
+          </div>
+          <div class="about-card-float">
+            <div style="font-size:0.7rem;color:var(--cyan);font-family:var(--font-mono);margin-bottom:0.25rem;">Recruiter View</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:0.85rem;">Strong candidate ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech stack used -->
+      <div style="margin-top:5rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,0.06);">
+        <p style="text-align:center;font-size:0.78rem;font-family:var(--font-mono);letter-spacing:0.1em;color:var(--gray-500);margin-bottom:1.5rem;text-transform:uppercase;">Built with</p>
+        <div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;">
+          <a href="https://pollinations.ai" target="_blank" rel="noopener" style="color:var(--gray-400);font-size:0.875rem;transition:color 0.2s;" onmouseenter="this.style.color='var(--cyan)'" onmouseleave="this.style.color='var(--gray-400)'">Pollinations AI</a>
+          <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener" style="color:var(--gray-400);font-size:0.875rem;transition:color 0.2s;" onmouseenter="this.style.color='var(--cyan)'" onmouseleave="this.style.color='var(--gray-400)'">GitHub API</a>
+          <a href="https://vercel.com" target="_blank" rel="noopener" style="color:var(--gray-400);font-size:0.875rem;transition:color 0.2s;" onmouseenter="this.style.color='var(--cyan)'" onmouseleave="this.style.color='var(--gray-400)'">Vercel</a>
+          <a href="https://shields.io" target="_blank" rel="noopener" style="color:var(--gray-400);font-size:0.875rem;transition:color 0.2s;" onmouseenter="this.style.color='var(--cyan)'" onmouseleave="this.style.color='var(--gray-400)'">Shields.io</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════ FOOTER ═══════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="container footer-inner">
+    <a href="#" class="nav-logo" onclick="navigateTo('home')">
+      <div class="logo-mark">D</div>
+      Devify
+    </a>
+    <ul class="footer-links" role="list">
+      <li><a class="footer-link" href="#" onclick="navigateTo('analysis')">Analysis</a></li>
+      <li><a class="footer-link" href="#" onclick="navigateTo('chat')">AI Mentor</a></li>
+      <li><a class="footer-link" href="#" onclick="navigateTo('tools')">Tools</a></li>
+      <li><a class="footer-link" href="#" onclick="navigateTo('guides')">Guides</a></li>
+      <li><a class="footer-link" href="#" onclick="navigateTo('about')">About</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Devify — Built for developers.</p>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer" aria-live="polite" role="status"></div>
+
+<!-- README output container fix -->
+<script>
+  // Patch readmeOutput to show typewriter wrapper properly
+  const origInit = window.onload;
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('readmeForm');
+    const out = document.getElementById('readmeOutput');
+    if(form && out) {
+      form.addEventListener('submit', () => {
+        out.style.display = 'block';
+      });
+    }
+  });
+</script>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
